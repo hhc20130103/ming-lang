@@ -1,0 +1,19 @@
+明
+明asan*
+明t*
+明test*
+明dbg*
+*.o
+core*
+t.txt
+自检.ming
+ws测服.py
+数据库示例.sqlite
+*.wasm
+*.wat
+记录.txt
+名册.txt
+运行wasm.mjs
+# C 后端产物
+*.c.bak
+明c后端错
