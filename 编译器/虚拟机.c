@@ -960,6 +960,9 @@ static int 常量真假(Chunk *c, int b) {
     Value v; memset(&v, 0, sizeof v); v.kind = VK_BOOL; v.i = b ? 1 : 0;
     return 常量加(c, v);
 }
+/* 0.6.7：中端折叠外放门——折叠产物换常量表下标用（常量数/常量真假 本体留 static） */
+int 明_常量数(Chunk *c, long long i) { return 常量数(c, i); }
+int 明_常量真假(Chunk *c, int b) { return 常量真假(c, b); }
 static int 常量文本(Chunk *c, const char *s, int len) {
     Value v; memset(&v, 0, sizeof v);
     v.kind = VK_STR;
@@ -1646,7 +1649,7 @@ Chunk *编译顶层(const Node *st, int echo, int *errLine, const char **errMsg)
         return NULL;
     }
     发(c, OP_HALT, st->line);
-    明_优化(c);   /* 中端第一刀 */
+    if (!getenv("明禁优化")) 明_优化(c);   /* 中端第一刀（明禁优化=1 关管线：排雷开关） */
     return c;
 }
 
