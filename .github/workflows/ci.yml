@@ -1,0 +1,21 @@
+name: ci
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 装依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc libsqlite3-dev libssl-dev libpcre2-dev zlib1g-dev libbz2-dev liblzma-dev libzstd-dev liblz4-dev libdeflate-dev libfftw3-dev
+      - name: 构建
+        working-directory: 编译器
+        run: gcc -O2 -pthread -D用FFTW -o 明 主.c 虚拟机.c 词法.c 语法.c wasm后端.c 后端.c 优化.c -lm -lsqlite3 -lcrypto -lpcre2-8 -lz -lbz2 -llzma -lzstd -llz4 -ldeflate -lfftw3
+      - name: 自举收据
+        working-directory: 编译器
+        run: |
+          ./明 自举.ming > 自举输出.txt
+          收据数=$(grep -c '差  0' 自举输出.txt)
+          echo "自举收据差 0 的张数：$收据数"
+          test "$收据数" -ge 11
