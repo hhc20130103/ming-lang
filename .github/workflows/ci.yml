@@ -16,6 +16,6 @@ jobs:
         working-directory: 编译器
         run: |
           ./明 自举.ming > 自举输出.txt
-          收据数=$(grep -c '差  0' 自举输出.txt)
-          echo "自举收据差 0 的张数：$收据数"
-          test "$收据数" -ge 11
+          shoujus=$(grep -c '差  0' 自举输出.txt || true)
+          echo "自举收据差 0 的张数：$shoujus"
+          test "$shoujus" -ge 11

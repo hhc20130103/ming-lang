@@ -21,4 +21,4 @@ case "$ARCH" in
 esac
 if grep -q "error:" /tmp/构建错.log; then grep "error:" /tmp/构建错.log | head -5; exit 1; fi
 echo "[构建] OK → $OUT"
-"$PWD/$OUT" -e '打印("构建自检：" + (2 + 3) * 4)' 2>/dev/null || "$PWD/$出" /tmp/自检.ming 2>/dev/null || echo "[构建] OK（自检跳过）"
+"$PWD/$OUT" -e '打印("构建自检：" + 文本((2 + 3) * 4))' 2>/dev/null  || echo "[构建] OK（自检跳过）"
