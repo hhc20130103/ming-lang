@@ -1,0 +1,2 @@
+s = "Hello World"
+打印(大写(s))

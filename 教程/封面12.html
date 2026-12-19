@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: 794px 1223px; margin: 0; }
+  html, body { margin: 0; padding: 0; width: 794px; height: 1223px; background: #fdfcfa; }
+  body { font-family: 'Noto Sans SC', sans-serif; position: relative; }
+  .bg-layer { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+  .grid-v { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(98,87,55,0.05); }
+  .grid-h { position: absolute; left: 0; right: 0; height: 1px; background: rgba(98,87,55,0.05); }
+  .anchor-line { position: absolute; left: 84px; top: 122px; bottom: 122px; width: 6px; background: #625737; z-index: 2; }
+  .content { position: absolute; inset: 0; z-index: 3; }
+  .kicker { position: absolute; left: 135px; top: 168px; font-size: 16px; letter-spacing: 4px; color: rgba(36,35,33,0.6); font-weight: 400; }
+  .hero { position: absolute; left: 135px; top: 292px; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 54px; line-height: 1.15; color: #242321; }
+  .hero-accent { position: absolute; left: 135px; top: 440px; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 54px; color: #96781b; }
+  .summary { position: absolute; left: 135px; top: 610px; width: 460px; font-size: 16px; line-height: 1.7; color: rgba(36,35,33,0.85); font-weight: 400; }
+  .meta { position: absolute; left: 135px; top: 850px; font-size: 17px; line-height: 1.9; color: rgba(36,35,33,0.85); }
+  .meta b { font-weight: 700; color: #625737; }
+  .footer { position: absolute; left: 135px; bottom: 64px; font-size: 13px; letter-spacing: 2px; color: rgba(36,35,33,0.6); }
+  @media screen { html { transform-origin: 0 0; } }
+</style>
+</head>
+<body>
+  <div class="bg-layer">
+    <div class="grid-v" style="left:690px"></div>
+    <div class="grid-v" style="left:712px"></div>
+    <div class="grid-v" style="left:734px"></div>
+    <div class="grid-h" style="top:240px"></div>
+    <div class="grid-h" style="top:562px"></div>
+    <div class="grid-h" style="top:780px"></div>
+    <div class="grid-h" style="top:992px"></div>
+  </div>
+  <div class="anchor-line"></div>
+  <div class="content">
+    <div class="kicker">MING LANGUAGE TUTORIAL · 随版本同步更新</div>
+    <div class="hero">明语言教程<br>第 12 章</div>
+    <div class="hero-accent">闭包链与中端优化卷</div>
+    <div class="summary">一本写给中文思维者的编程语言教程。多层闭包链、中端三刀优化管线、函数工厂模式、二百六十六内建。</div>
+    <div class="meta">
+      <b>对应版本</b>&nbsp;&nbsp;明 0.5（闭包链·中端优化管线·标准库 266 内建）<br>
+      <b>章末配置</b>&nbsp;&nbsp;七件开箱 · AVX-512 微内核 · 战报真数据<br>
+      <b>更新铁律</b>&nbsp;&nbsp;语言每发一版，教程对应章节必更新
+    </div>
+    <div class="footer">明语言 · 中文思维直达的系统级语言 · 2026</div>
+  </div>
+</body>
+</html>

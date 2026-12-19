@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>明语言 · 中文思维直达的系统级语言</title>
+<style>
+  body { margin:0; font-family:"Microsoft YaHei",sans-serif; background:#181825; color:#cdd6f4; }
+  .hero { padding:80px 40px 40px; max-width:900px; margin:0 auto; }
+  .明 { font-size:150px; color:#f9e2af; font-weight:900; line-height:1; margin:0; }
+  .副 { font-size:26px; margin:12px 0 30px; color:#a6adc8; }
+  .副 b { color:#f9e2af; }
+  .代码 { background:#11111b; border:1px solid #45475a; border-radius:10px; padding:22px 26px;
+         font-family:Consolas,monospace; font-size:15px; line-height:1.9; color:#89dceb; white-space:pre; }
+  .代码 .注 { color:#6c7086; }
+  .按钮 { display:inline-block; margin:30px 16px 0 0; padding:14px 30px; border-radius:10px; text-decoration:none;
+         font-size:17px; font-weight:bold; }
+  .主 { background:#f9e2af; color:#1e1e2e; }
+  .次 { border:1px solid #45475a; color:#cdd6f4; }
+  .特性 { max-width:900px; margin:40px auto; padding:0 40px 60px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .卡 { background:#1e1e2e; border-radius:10px; padding:20px 24px; }
+  .卡 h3 { margin:0 0 10px; color:#f9e2af; font-size:17px; }
+  .卡 p { margin:0; font-size:14px; color:#a6adc8; line-height:1.8; }
+  .脚 { text-align:center; color:#6c7086; font-size:13px; padding:30px; border-top:1px solid #313244; }
+</style></head><body>
+<div class="hero">
+  <div class="明">明</div>
+  <div class="副">中文思维直达的<b>系统级语言</b> · 字节码 + WASM 双后端</div>
+  <div class="代码">半径 = 5
+打印 "圆面积 = {半径 * 半径 * 3.14}"        <span class="注"># 插值：圆面积 = 78.5</span>
+
+函数 阶乘(n)：
+    若 n ≤ 1：
+        返回 1
+    返回 n 乘 阶乘(n - 1)
+打印 阶乘(15)                              <span class="注"># 1307674368000</span>
+
+纳 "明库.ming"                             <span class="注"># 模块导入</span></div>
+  <a class="按钮 主" href="../ide/index.html">▶ 在线试玩（IDE）</a>
+  <a class="按钮 次" href="../教程/明语言教程_第1章.pdf">教程 1-5 章</a>
+</div>
+<div class="特性">
+  <div class="卡"><h3>双后端逐字一致</h3><p>字节码虚拟机跑得全，WASM 后端出得去——同一份中文代码，两边输出逐字对照验收。</p></div>
+  <div class="卡"><h3>标准库 185 内建</h3><p>输入输出 · 文件流 · 列表算法 · 字符串 · 数学随机。排序还能塞你自己的比较函数。线程 · 文件 · **真 TCP 套接字** · 网页请求，系统级全家。</p></div>
+  <div class="卡"><h3>看得见的执行</h3><p>IDE 可视化：当前行高亮、变量面板、递归调用栈、逐帧字幕——代码跑起来是什么样，看得一清二楚。</p></div>
+  <div class="卡"><h3>执法式报错</h3><p>每条错误指行指因、说人话：整除只对整数、除以零、字典里没有键——数学不许的，明语言也不装看不见。</p></div>
+</div>
+<div class="脚">明语言 · V0.9.1 · 约 5600 行 C · 仅依赖 libc/libm · 2026</div>
+</body></html>

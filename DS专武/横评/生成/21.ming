@@ -1,0 +1,10 @@
+函数 计算阶乘0个数(n)：
+    count = 0
+    i = 5
+    当 i <= n：
+        count = count + n 整除 i
+        i = i * 5
+    返回 count
+
+result = 计算阶乘0个数(100)
+打印(result)

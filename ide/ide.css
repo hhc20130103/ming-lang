@@ -1,0 +1,208 @@
+/* ide.css —— 明语言 IDE v0.1 · VS Code 式深色主题（明金棕点缀） */
+
+:root {
+  --bg: #1e1e1e; --bg2: #252526; --bg3: #2d2d2d; --边: #3c3c3c;
+  --fg: #d4d4d4; --fg2: #9d9d9d; --金: #d4a24e; --蓝: #569cd6;
+  --紫: #c586c0; --黄: #dcdcaa; --绿: #b5cea8; --青: #4ec9b0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--fg); overflow: hidden;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; font-size: 13px;
+}
+
+/* ===== 标题栏 ===== */
+.标题栏 {
+  height: 34px; background: var(--bg2); border-bottom: 1px solid var(--边);
+  display: flex; align-items: center; padding: 0 12px; gap: 10px; flex-shrink: 0;
+}
+.标题栏 .logo { color: var(--金); font-weight: 700; letter-spacing: 2px; }
+.标题栏 .副 { color: var(--fg2); font-size: 11px; }
+
+/* ===== 主体四栏：活动栏 + 侧栏 + 编辑区 + 迷你地图（VS Code 同构） ===== */
+.主体 { flex: 1; display: flex; min-height: 0; }
+
+/* 活动栏：VS Code 左侧图标列 */
+.活动栏 {
+  width: 46px; background: #333333; display: flex; flex-direction: column;
+  align-items: center; flex-shrink: 0; padding-top: 2px;
+}
+.活项 {
+  width: 46px; height: 46px; display: flex; align-items: center;
+  justify-content: center; font-size: 19px; cursor: pointer;
+  color: #858585; opacity: .85; user-select: none;
+}
+.活项:hover { color: #fff; }
+.活项.选中 { color: #fff; border-left: 2px solid var(--金); opacity: 1; }
+.活底 { margin-top: auto; width: 100%; }
+
+/* 面包屑：标签栏下的路径条 */
+.面包屑 {
+  height: 22px; background: var(--bg); border-bottom: 1px solid var(--边);
+  display: flex; align-items: center; padding: 0 14px; gap: 6px;
+  color: var(--fg2); font-size: 11.5px; flex-shrink: 0; white-space: nowrap;
+  overflow: hidden;
+}
+.面包屑 .路 { color: var(--fg2); }
+.面包屑 .节 { color: var(--fg); }
+.面包屑 .光标行 { color: var(--金); }
+
+/* 迷你地图：编辑区右侧缩略图 */
+#迷你地图 {
+  width: 72px; flex-shrink: 0; background: var(--bg);
+  border-left: 1px solid var(--边); cursor: pointer; display: block;
+}
+
+.侧栏 {
+  width: 190px; background: var(--bg2); border-right: 1px solid var(--边);
+  display: flex; flex-direction: column; flex-shrink: 0;
+}
+.侧栏头 {
+  padding: 8px 10px 4px; color: var(--fg2); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 1px; display: flex;
+  justify-content: space-between; align-items: center;
+}
+.侧栏头 button {
+  background: none; border: 1px solid var(--边); color: var(--fg2);
+  border-radius: 3px; cursor: pointer; font-size: 11px; padding: 1px 7px;
+}
+.侧栏头 button:hover { color: var(--金); border-color: var(--金); }
+.文件项 {
+  padding: 4px 12px; cursor: pointer; color: var(--fg);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.文件项:hover { background: var(--bg3); }
+.文件项.选中 { background: #37373d; border-left: 2px solid var(--金); padding-left: 10px; }
+
+.主区 { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+/* ===== 标签页 ===== */
+.标签栏 { height: 32px; background: var(--bg2); display: flex; flex-shrink: 0; }
+.标签 {
+  padding: 0 10px 0 14px; display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border-right: 1px solid var(--边);
+  border-top: 1px solid var(--金); font-size: 12px;
+}
+.标签 .关闭 { color: var(--fg2); cursor: pointer; padding: 0 3px; border-radius: 3px; }
+.标签 .关闭:hover { color: #fff; background: #444; }
+
+/* ===== 编辑器 ===== */
+.编辑器区 { flex: 1; display: flex; min-height: 0; position: relative; }
+.行号 {
+  width: 46px; background: var(--bg); color: #5a5a5a; text-align: right;
+  padding: 10px 8px 10px 0; overflow: hidden; flex-shrink: 0;
+  font: 13px/20px "Sarasa Mono SC", "Cascadia Mono", Consolas, monospace;
+  white-space: pre; user-select: none;
+}
+.编辑器包裹 { flex: 1; position: relative; min-width: 0; }
+.高亮层, #编辑器 {
+  position: absolute; inset: 0; margin: 0; border: 0;
+  font: 13px/20px "Sarasa Mono SC", "Cascadia Mono", Consolas, monospace;
+  padding: 10px 14px; white-space: pre; overflow: auto;
+  tab-size: 4;
+}
+.高亮层 { pointer-events: none; color: var(--fg); }
+#编辑器 {
+  background: transparent; color: transparent; caret-color: var(--金);
+  resize: none; outline: none;
+}
+#编辑器::selection { background: #264f78; color: transparent; }
+.镜像 {
+  position: absolute; left: -9999px; top: 0; visibility: hidden;
+  font: 13px/20px "Sarasa Mono SC", Consolas, monospace; padding: 10px 14px;
+}
+
+/* 语法配色（明金棕系 VS Code Dark+ 改） */
+.t保留字 { color: var(--紫); font-weight: 600; }
+.t运算词 { color: var(--蓝); }
+.t函数   { color: var(--黄); }
+.t数字   { color: var(--绿); }
+.t注释   { color: #6a9955; font-style: italic; }
+.t字符串 { color: #ce9178; }
+.t符号   { color: #bbb; }
+.t变量   { color: #9cdcfe; }
+
+/* ===== 补全框 ===== */
+#补全框 {
+  position: absolute; z-index: 50; min-width: 280px; max-height: 200px;
+  overflow-y: auto; background: #252526; border: 1px solid #454545;
+  box-shadow: 0 4px 14px rgba(0,0,0,.5); font-size: 12px; border-radius: 4px;
+}
+#补全框.隐藏 { display: none; }
+.补全项 {
+  display: flex; align-items: center; gap: 8px; padding: 4px 10px; cursor: pointer;
+}
+.补全项.选中 { background: #04395e; }
+.补全项 .词 { color: var(--fg); font-weight: 600; min-width: 56px; }
+.补全项 .拼音 { color: var(--fg2); font-size: 11px; }
+.补全项 .类 { font-size: 10px; padding: 0 5px; border-radius: 3px; margin-left: auto; }
+.类.保留字 { background: #5a2d53; color: #e7b9dd; }
+.类.运算词 { background: #2d4a5a; color: #a8d3f0; }
+.类.内建   { background: #5a4d2d; color: #efe0a8; }
+.类.常用名 { background: #3a3a3a; color: #ccc; }
+.补全项 .频 {
+  color: var(--fg2); font-size: 10px; width: 64px; display: flex;
+  align-items: center; gap: 4px; justify-content: flex-end;
+}
+.补全项 .频 i {
+  display: block; height: 3px; background: var(--金); border-radius: 2px;
+}
+
+/* ===== 底部面板 ===== */
+.面板 {
+  height: 200px; border-top: 1px solid var(--边); background: var(--bg);
+  display: flex; flex-direction: column; flex-shrink: 0;
+}
+.面板.隐藏 { display: none; }
+.页签行 { display: flex; gap: 2px; padding: 4px 10px 0; background: var(--bg2); }
+.面板页签 {
+  background: none; border: none; color: var(--fg2); cursor: pointer;
+  padding: 5px 12px; font-size: 12px; border-bottom: 1px solid transparent;
+  font-family: inherit;
+}
+.面板页签.选中 { color: var(--fg); border-bottom-color: var(--金); }
+#面板内容 { flex: 1; overflow: auto; padding: 10px 14px; font-size: 12.5px; }
+.面板标题 { color: var(--金); font-weight: 600; margin-bottom: 8px; }
+.问题 { color: #f48771; padding: 2px 0; }
+.没问题 { color: #4ec9b0; }
+.统计 { color: var(--fg2); line-height: 1.7; }
+.按钮 {
+  margin-top: 10px; background: var(--金); color: #1e1e1e; border: none;
+  padding: 5px 14px; border-radius: 3px; cursor: pointer; font-family: inherit;
+  font-weight: 600;
+}
+
+/* ===== 状态栏 ===== */
+.状态栏 {
+  height: 22px; background: #007acc; color: #fff; display: flex;
+  align-items: center; padding: 0 12px; font-size: 11.5px; flex-shrink: 0;
+}
+.增长 { flex: 1; }
+
+/* ---------- v0.2：调试器 + 命令面板 ---------- */
+.调试工具条 { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+.调试三栏 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+.纸带区 { background: var(--bg1, #1e1e1e); border: 1px solid var(--border, #333);
+  border-radius: 4px; padding: 6px; font-family: "Sarasa Mono SC", monospace;
+  font-size: 11px; line-height: 1.5; max-height: 220px; overflow: auto;
+  color: var(--fg, #ccc); white-space: pre; margin: 0; }
+.纸带行 { padding: 0 4px; border-radius: 2px; }
+.纸带行.当前 { background: rgba(255, 200, 0, .18); color: #ffd54a; font-weight: 600; }
+.输出区 { background: var(--bg1, #1e1e1e); border: 1px solid var(--border, #333);
+  border-radius: 4px; padding: 8px; font-family: "Sarasa Mono SC", monospace;
+  font-size: 12px; line-height: 1.6; max-height: 240px; overflow: auto;
+  color: #9cdcfe; white-space: pre-wrap; margin: 8px 0; }
+#命令面板 { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 999;
+  display: flex; justify-content: center; align-items: flex-start; padding-top: 8vh; }
+.命令框 { width: 480px; max-width: 90vw; background: #252526; border: 1px solid #454545;
+  border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); overflow: hidden; }
+#命令输入 { width: 100%; box-sizing: border-box; background: #1e1e1e; border: none;
+  outline: none; color: #ddd; padding: 10px 12px; font-size: 13px;
+  font-family: "Noto Sans SC", sans-serif; border-bottom: 1px solid #333; }
+#命令列表 { max-height: 300px; overflow: auto; }
+.命令项 { padding: 7px 12px; color: #ccc; font-size: 12.5px; cursor: pointer; }
+.命令项.选中 { background: #04395e; color: #fff; }
+.命令项:hover { background: #2a2d2e; }

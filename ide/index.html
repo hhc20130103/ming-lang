@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>明 IDE · v1.0</title>
+<link rel="stylesheet" href="ide.css">
+</head>
+<body>
+  <div class="标题栏">
+    <span class="logo">明 IDE</span>
+    <span class="副">v1.0 · 为明语言 v1.0 打造 · 浏览器内真运行 × 单步调试 × 全局搜索 × 积木视图 × 可视化（递归栈）</span>
+  </div>
+
+  <div class="主体">
+    <div class="活动栏">
+      <div class="活项 选中" data-act="资源" title="资源管理器 (Ctrl+Shift+E)">🗂</div>
+      <div class="活项" data-act="搜索" title="搜索 (Ctrl+Shift+F)">🔍</div>
+      <div class="活项" data-act="调试" title="运行和调试 (Ctrl+Shift+D)">⨂</div>
+      <div class="活项" data-act="扩展" title="扩展（敬请期待）">⧉</div>
+      <div class="活底">
+        <div class="活项" data-act="账号" title="账户">👤</div>
+        <div class="活项" data-act="设置" title="管理 (Ctrl+,)">⚙</div>
+      </div>
+    </div>
+
+    <div class="侧栏">
+      <div id="资源视图">
+        <div class="侧栏头">资源管理器
+          <button id="打开文件钮" title="从电脑打开 .ming 文件">📂 打开</button>
+          <button id="保存文件钮" title="把当前文件保存到电脑">💾 保存</button>
+          <button id="新建文件">＋ 新建</button>
+          <button id="载示例钮" title="一键载入示例演示文件（不点则不载）">📖 载示例</button>
+          <input type="file" id="打开输入" accept=".ming,.txt" multiple style="display:none">
+        </div>
+        <div id="文件树"></div>
+      </div>
+      <div id="搜索视图" style="display:none">
+        <div class="侧栏头">搜索</div>
+        <div style="padding:8px">
+          <input id="搜索框" placeholder="搜整个工程…（回车搜）" style="width:100%;box-sizing:border-box;background:#1e1e2e;border:1px solid #45475a;color:#cdd6f4;border-radius:6px;padding:6px 8px;font-size:13px;outline:none" />
+          <div id="搜索统计" style="color:#6c7086;font-size:11px;margin:6px 2px 0"></div>
+        </div>
+        <div id="搜索结果" style="overflow:auto"></div>
+      </div>
+    </div>
+
+    <div class="主区">
+      <div class="标签栏" id="标签栏"></div>
+      <div class="面包屑" id="面包屑"></div>
+
+      <div class="编辑器区">
+        <div class="行号" id="行号层"></div>
+        <div class="编辑器包裹">
+          <pre class="高亮层" id="高亮层"></pre>
+          <textarea id="编辑器" spellcheck="false" autocomplete="off"
+            autocapitalize="off" autocorrect="off"></textarea>
+          <div id="补全框" class="隐藏"></div>
+        </div>
+        <canvas id="迷你地图" width="72"></canvas>
+      </div>
+
+      <div class="面板 隐藏" id="面板">
+        <div class="页签行">
+          <button class="面板页签" data-page="运行">▶ 运行</button>
+          <button class="面板页签" data-page="调试">⨂ 调试</button>
+          <button class="面板页签" data-page="检查">检查器</button>
+          <button class="面板页签" data-page="可视化">🎬 可视化</button>
+          <button class="面板页签" data-page="日志">更新日志</button>
+        </div>
+        <div id="面板内容"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="状态栏" id="状态栏"></div>
+
+  <script src="词典.js"></script>
+  <script src="ming.js"></script>
+  <script src="ide.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>明论坛 —— 三后端对比台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>💬 明论坛</h1>
+  <nav id="后端钮">
+    <button data-口="8091" class="选中">明语言 :8091</button>
+    <button data-口="8092">Python :8092</button>
+    <button data-口="8093">Java :8093</button>
+  </nav>
+</header>
+
+<section class="发帖区">
+  <div class="行">
+    <input id="作者" placeholder="你的名字" class="窄">
+    <input id="标题" placeholder="帖子标题">
+  </div>
+  <textarea id="内容" rows="3" placeholder="说点什么……"></textarea>
+  <button id="发帖钮" class="主">发帖</button>
+</section>
+
+<section id="帖子列表"></section>
+
+<dialog id="帖对话">
+  <div class="对话头">
+    <h2 id="帖标题"></h2>
+    <button class="关钮" onclick="帖对话.close()">✕</button>
+  </div>
+  <div id="帖正文" class="帖正文"></div>
+  <h3>回帖</h3>
+  <div id="回帖列表"></div>
+  <div class="行">
+    <input id="回作者" placeholder="你的名字" class="窄">
+    <input id="回内容" placeholder="写回帖……">
+    <button id="回帖钮" class="主 窄">回帖</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

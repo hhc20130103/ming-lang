@@ -1,0 +1,8 @@
+  (import "ming" "print" (func $print (param i64)))
+  (import "ming" "concat" (func $concat (param i64 i64) (result i64)))
+  (import "ming" "scmp" (func $scmp (param i64 i64) (result i32)))
+  (import "ming" "text" (func $text (param i64) (result i64)))
+  (import "ming" "powf" (func $powf (param f64 f64) (result f64)))
+  (import "ming" "mem" (memory 1))
+  (import "ming" "heap" (global $heap (mut i32)))  ;; ??????????????????
+  (func $istr (param $v i64) (result i32)

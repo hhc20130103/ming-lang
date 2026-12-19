@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>时间胶囊·记事本·工作台 —— 三后端对比台</title>
+<style>
+  body { font-family: system-ui, "Microsoft YaHei"; max-width: 960px; margin: 30px auto; padding: 0 16px; background: #f7f7f2; color: #222; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; border-left: 4px solid #2a7; padding-left: 8px; }
+  .后端钮 { margin: 10px 0; }
+  .后端钮 button { padding: 8px 18px; margin-right: 8px; border: 1px solid #999; background: #fff; cursor: pointer; border-radius: 6px; }
+  .后端钮 button.选中 { background: #2a7; color: #fff; border-color: #2a7; }
+  .卡 { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  input, textarea, select { padding: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+  .行 { display: flex; gap: 8px; align-items: center; }
+  .行 > * { flex: 1; }
+  .行 .窄 { flex: 0 0 110px; }
+  button.主 { background: #2a7; color: #fff; border: 0; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+  .锁 { color: #b60; }
+  .列3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .列头 { font-weight: bold; text-align: center; padding: 6px; background: #eee; border-radius: 4px; }
+  .状按钮 { width: 100%; margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>时间胶囊 · 记事本 · 工作台</h1>
+<div class="后端钮" id="后端钮">
+  <button data-口="8091" class="选中">明语言 :8091</button>
+  <button data-口="8092">Python :8092</button>
+  <button data-口="8093">Java :8093</button>
+</div>
+
+<h2>📒 记事本</h2>
+<div class="行">
+  <input id="笔标题" placeholder="标题">
+  <input id="笔内容" placeholder="内容">
+  <button class="主 窄" onclick="加笔记()">添加</button>
+</div>
+<div id="笔列表"></div>
+
+<h2>⏳ 时间胶囊</h2>
+<div class="行">
+  <input id="胶标题" placeholder="标题">
+  <input id="胶内容" placeholder="给未来的话">
+  <input id="胶日" type="date" class="窄">
+  <button class="主 窄" onclick="加胶囊()">封存</button>
+</div>
+<div id="胶列表"></div>
+
+<h2>📋 工作台（点状态流转）</h2>
+<div class="行">
+  <input id="任标题" placeholder="新任务标题">
+  <button class="主 窄" onclick="加任务('待办')">建任务</button>
+</div>
+<div class="列3">
+  <div><div class="列头">待办</div><div id="列待办"></div></div>
+  <div><div class="列头">进行中</div><div id="列进行"></div></div>
+  <div><div class="列头">已完成</div><div id="列完成"></div></div>
+</div>
+
+<script>
+let 口 = 8091;
+const 状态环 = {"待办":"进行中","进行中":"已完成","已完成":"待办"};
+const 状态列 = {"待办":"列待办","进行中":"列进行","已完成":"列完成"};
+document.getElementById("后端钮").onclick = e => {
+  if (e.target.dataset.口) {
+    口 = +e.target.dataset.口;
+    document.querySelectorAll("#后端钮 button").forEach(b => b.classList.toggle("选中", b === e.target));
+    刷全部();
+  }
+};
+async function api(路, 方法, 体) {
+  const r = await fetch(`http://127.0.0.1:${口}${路}`, { method: 方法, headers: {"Content-Type":"application/json"}, body: 体 ? JSON.stringify(体) : undefined });
+  return r.json();
+}
+async function 刷全部() {
+  const 笔 = await api("/api/notes");
+  document.getElementById("笔列表").innerHTML = 笔.map(p =>
+    `<div class="卡"><b>${p.标题}</b> <small>${p.时间}</small><br>${p.内容} <button onclick="删笔记(${p.id})">删</button></div>`).join("") || "（空）";
+  const 今 = new Date().toISOString().slice(0,10);
+  const 胶 = await api("/api/capsules");
+  document.getElementById("胶列表").innerHTML = 胶.map(p =>
+    `<div class="卡"><b>${p.标题}</b> → 揭示日 ${p.揭示日}<br>${p.锁 ? '<span class="锁">🔒 未到揭示日</span>' : p.内容}</div>`).join("") || "（空）";
+  const 任 = await api("/api/tasks");
+  for (const 状 of ["待办","进行中","已完成"]) {
+    document.getElementById(状态列[状]).innerHTML = 任.filter(p => p.状态 === 状).map(p =>
+      `<div class="卡"><b>${p.标题}</b><br><button class="状按钮" onclick="转(${p.id},'${状态环[p.状态]}')">→ ${状态环[p.状态]}</button></div>`).join("") || "<div class='卡'>（空）</div>";
+  }
+}
+async function 加笔记() {
+  await api("/api/notes", "POST", {标题: 笔标题.value, 内容: 笔内容.value});
+  笔标题.value = 笔内容.value = ""; 刷全部();
+}
+async function 删笔记(id) { await api("/api/notes/" + id, "DELETE"); 刷全部(); }
+async function 加胶囊() {
+  await api("/api/capsules", "POST", {标题: 胶标题.value, 内容: 胶内容.value, 揭示日: 胶日.value});
+  胶标题.value = 胶内容.value = ""; 刷全部();
+}
+async function 加任务(状) {
+  await api("/api/tasks", "POST", {标题: 任标题.value, 状态: 状});
+  任标题.value = ""; 刷全部();
+}
+async function 转(id, 状) { await api("/api/tasks", "POST", {id, 状态: 状}); 刷全部(); }
+刷全部();
+</script>
+</body>
+</html>

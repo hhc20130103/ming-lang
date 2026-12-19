@@ -1,0 +1,201 @@
+02:19:04 配额恢复——开跑
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T01：打印: command not found
+environment: line 10: 任务列+=T02：计算: command not found
+environment: line 10: 任务列+=T03：计算: command not found
+environment: line 10: 任务列+=T04：计算: command not found
+environment: line 10: 任务列+=T05：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T01：打印: command not found
+environment: line 10: 任务列+=T02：计算: command not found
+environment: line 10: 任务列+=T03：计算: command not found
+environment: line 10: 任务列+=T04：计算: command not found
+environment: line 10: 任务列+=T05：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T06：求列表: command not found
+environment: line 10: 任务列+=T07：求列表: command not found
+environment: line 10: 任务列+=T08：求列表: command not found
+environment: line 10: 任务列+=T09：把列表: command not found
+environment: line 10: 任务列+=T10：统计列表: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T06：求列表: command not found
+environment: line 10: 任务列+=T07：求列表: command not found
+environment: line 10: 任务列+=T08：求列表: command not found
+environment: line 10: 任务列+=T09：把列表: command not found
+environment: line 10: 任务列+=T10：统计列表: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T11：斐波那契数列: command not found
+environment: line 10: 任务列+=T12：斐波那契数列: command not found
+environment: line 10: 任务列+=T13：计算: command not found
+environment: line 10: 任务列+=T14：判断: command not found
+environment: line 10: 任务列+=T15：统计: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T11：斐波那契数列: command not found
+environment: line 10: 任务列+=T12：斐波那契数列: command not found
+environment: line 10: 任务列+=T13：计算: command not found
+environment: line 10: 任务列+=T14：判断: command not found
+environment: line 10: 任务列+=T15：统计: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T16：求: command not found
+environment: line 10: 任务列+=T17：求: command not found
+environment: line 10: 任务列+=T18：统计: command not found
+environment: line 10: 任务列+=T19：计算: command not found
+environment: line 10: 任务列+=T20：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T16：求: command not found
+environment: line 10: 任务列+=T17：求: command not found
+environment: line 10: 任务列+=T18：统计: command not found
+environment: line 10: 任务列+=T19：计算: command not found
+environment: line 10: 任务列+=T20：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T21：计算: command not found
+environment: line 10: 任务列+=T22：求字符串: command not found
+environment: line 10: 任务列+=T23：把字符串: command not found
+environment: line 10: 任务列+=T24：统计字符串: command not found
+environment: line 10: 任务列+=T25：把字符串: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T21：计算: command not found
+environment: line 10: 任务列+=T22：求字符串: command not found
+environment: line 10: 任务列+=T23：把字符串: command not found
+environment: line 10: 任务列+=T24：统计字符串: command not found
+environment: line 10: 任务列+=T25：把字符串: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T26：把字符串「: command not found
+environment: line 10: 任务列+=T27：把字符串: command not found
+environment: line 10: 任务列+=T28：把字符串: command not found
+environment: line 10: 任务列+=T29：求字符串: command not found
+environment: line 10: 任务列+=T30：判断字符串: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T26：把字符串「: command not found
+environment: line 10: 任务列+=T27：把字符串: command not found
+environment: line 10: 任务列+=T28：把字符串: command not found
+environment: line 10: 任务列+=T29：求字符串: command not found
+environment: line 10: 任务列+=T30：判断字符串: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T31：统计: command not found
+environment: line 10: 任务列+=T32：在有序列表: command not found
+environment: line 10: 任务列+=T33：把列表: command not found
+environment: line 10: 任务列+=T34：求列表: command not found
+environment: line 10: 任务列+=T35：把列表: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T31：统计: command not found
+environment: line 10: 任务列+=T32：在有序列表: command not found
+environment: line 10: 任务列+=T33：把列表: command not found
+environment: line 10: 任务列+=T34：求列表: command not found
+environment: line 10: 任务列+=T35：把列表: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T36：计算: command not found
+environment: line 10: 任务列+=T37：计算: command not found
+environment: line 10: 任务列+=T38：求矩阵: command not found
+environment: line 10: 任务列+=T39：统计: command not found
+environment: line 10: 任务列+=T40：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T36：计算: command not found
+environment: line 10: 任务列+=T37：计算: command not found
+environment: line 10: 任务列+=T38：求矩阵: command not found
+environment: line 10: 任务列+=T39：统计: command not found
+environment: line 10: 任务列+=T40：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T41：计算: command not found
+environment: line 10: 任务列+=T42：计算: command not found
+environment: line 10: 任务列+=T43：鸡兔同笼：共: command not found
+environment: line 10: 任务列+=T44：计算: command not found
+environment: line 10: 任务列+=T45：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T41：计算: command not found
+environment: line 10: 任务列+=T42：计算: command not found
+environment: line 10: 任务列+=T43：鸡兔同笼：共: command not found
+environment: line 10: 任务列+=T44：计算: command not found
+environment: line 10: 任务列+=T45：计算: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T46：求: command not found
+environment: line 10: 任务列+=T47：判断: command not found
+environment: line 10: 任务列+=T48：求: command not found
+environment: line 10: 任务列+=T49：计算: command not found
+environment: line 10: 任务列+=T50：求: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+environment: line 7: local: `任务列=': not a valid identifier
+environment: line 10: 任务列+=T46：求: command not found
+environment: line 10: 任务列+=T47：判断: command not found
+environment: line 10: 任务列+=T48：求: command not found
+environment: line 10: 任务列+=T49：计算: command not found
+environment: line 10: 任务列+=T50：求: command not found
+environment: line 14: 依次完成以下 ${b}-${a}+1 个完全独立的编程任务（${b}-${a}+1 个任务序号是 T${a} 到 T${b}）。每个任务写一个独立程序，程序输出即任务要求的结果。
+${任务列}
+输出格式：每个任务的完整程序分别放在独立的 \`\`\`${tag} 围栏中（共 ${b}-${a}+1 个围栏，按 T${a}…T${b} 顺序），围栏前一行写 #T任务号。不要任何解释文字。${sys}: bad substitution
+生成完毕：0/100
+02:19:05 完成： 明：一次通过 0/50 = 0%   #01 败 got[[没生成]]  
+11-16 22:50 配额恢复——补齐
+29 done 22:50:52
+31 done 22:50:53
+32 done 22:50:54
+33 done 22:50:55
+34 done 22:50:56
+36 done 22:50:57
+37 done 22:50:59
+38 done 22:51:00
+39 done 22:51:02
+41 done 22:51:03
+42 done 22:51:04
+46 done 22:51:06
+47 done 22:51:07
+48 done 22:51:08
+49 done 22:51:10
+补缺完毕
+11-16 22:51 终判完成：明：一次通过 28/50 = 56% py：一次通过 48/50 = 96% 

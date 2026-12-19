@@ -1,0 +1,107 @@
+# 明语言 EBNF 文法 V1.0（0.5.6 · 2026-11-10）
+# 用途：DeepInfer/DS 结构化输出的 grammar 约束生成（guidance/eBNF 模式）；
+#       亦作 Lark 可直接加载的语法基准（验证器：DS专武/验证器.py）。
+# 依据：语法.c（V4 实收文法）+ 全语句演示.ming 全类型对齐。
+# 注意：全角数字/全角引号是词法层的归一化（词法.c 已做），约束生成用半角即可。
+
+start: (_NL | stmt | comment_line)*
+
+?line: stmt
+     | comment_line
+
+?stmt: simple_stmt [COMMENT] _NL
+     | if_stmt
+     | while_stmt
+     | until_stmt
+     | fn_stmt
+     | trav_stmt
+
+comment_line: COMMENT _NL
+
+import_stmt: "纳" STRING   # 模块导入（主.c 预处理级：文本包含、文件栈+去重+8 层上限）
+
+# ---------- 语句 ----------
+
+?simple_stmt: import_stmt
+            | assign
+            | setidx_stmt
+            | print_stmt
+            | ret_stmt
+            | "停"
+            | "跳过"
+            | expr
+
+assign: NAME "=" expr
+subscript: NAME ("[" expr "]")+
+setidx_stmt: subscript "=" expr
+print_stmt: "打印" "(" expr ("," expr)+ ")"   # 带括号=多参专用（≥2）；单参 打印(x) 走无括号形（expr=括号原子，文本等价——两形不歧义）
+          | "打印" expr
+ret_stmt: "返回" expr
+        | "返回"
+
+if_stmt: "若" expr ("："|":") [COMMENT] _NL _INDENT line+ _DEDENT comment_line* else_clause?
+else_clause: "否则" "若" expr ("："|":") [COMMENT] _NL _INDENT line+ _DEDENT comment_line* else_clause?
+           | "否则" ("："|":") [COMMENT] _NL _INDENT line+ _DEDENT
+
+while_stmt: "当" expr ("："|":") [COMMENT] _NL _INDENT line+ _DEDENT
+until_stmt: "直到" expr ("："|":") [COMMENT] _NL _INDENT line+ _DEDENT
+
+fn_stmt: "函数" NAME "(" [param ("," param)*] ")" ("："|":") [COMMENT] _NL _INDENT line+ _DEDENT
+       | "函数" NAME "(" [param ("," param)*] ")" "=" expr
+param: NAME
+
+trav_stmt: "遍历" NAME "于" expr ("："|":") [COMMENT] _NL _INDENT line+ _DEDENT
+
+# ---------- 表达式（优先级：条件 > 或 > 且 > 比较 > 加减 > 乘除 > 乘方 > 一元 > 后缀） ----------
+
+?expr: cond_expr
+
+?cond_expr: or_expr
+          | "若" or_expr "则" or_expr "否则" cond_expr
+
+?or_expr: and_expr (or_op and_expr)*
+or_op: "或者" | "或"
+?and_expr: cmp_expr (and_op cmp_expr)*
+and_op: "并且" | "且"
+?cmp_expr: arith (cmp_op arith)?
+cmp_op: "等于" | "不等于" | "大于" | "不小于" | "小于" | "不大于" | "==" | "!=" | ">=" | "<=" | ">" | "<" | "≤" | "≥" | "≠"
+
+?arith: term (add_op term)*
+add_op: "加" | "+" | "减" | "-"
+?term: power (mul_op power)*
+mul_op: "乘" | "*" | "除以" | "/" | "整除" | "//" | "模" | "%"
+?power: factor (pow_op factor)*
+pow_op: "乘方" | "^"
+
+?factor: unary_op factor | postfix
+unary_op: "非" | "-"
+?postfix: atom trailer*
+trailer: "(" [expr ("," expr)*] ")"   # 调用/链调（外(1)(2)(3)=叠层）
+        | "[" expr "]"                # 下标（嵌套 r[3][0]）
+
+?atom: NUMBER
+      | STRING
+      | "真"
+      | "假"
+      | list_lit
+      | dict_lit
+      | "(" expr ")"            # 括号表达式（(1加3)乘4）——全角（同义）
+      | "（" expr "）"
+      | NAME
+
+list_lit: "[" [expr ("," expr)*] "]"
+        | "【" [expr ("," expr)*] "】"
+dict_lit: "{" [pair ("," pair)*] "}"
+        | "｛" [pair ("," pair)*] "｝"
+pair: expr ("："|":") expr   # 字典键值分隔（半角/全角双形）
+
+# ---------- 终结符 ----------
+NAME: /(?:[\u4e00-\u9fff][\u4e00-\u9fff_a-zA-Z]*|_?[a-zA-Z][\u4e00-\u9fff_a-zA-Z0-9]*)/   # 汉字名不吞数字（模3=模·3，模子=整名）——对齐词法.c v2.3
+NUMBER: /\d+(\.\d+)?/
+STRING: /("(?:\\.|[^"\\\n])*"|“[^”\n]*”)/   # 半角串收 \ 转义；全角串正文不转义（词法.c 同义）
+_NL: /(\r?\n[\t ]*)+/
+%declare _INDENT _DEDENT
+
+COMMENT: /#[^\n]*/       # 注释——收进文法（%ignore 会吞块首注释行致 Indenter 丢缩进）
+
+%ignore /[ \t]+/           # 空白（换行由 _NL 显式收）

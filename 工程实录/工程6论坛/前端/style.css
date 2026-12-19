@@ -1,0 +1,31 @@
+/* 明论坛 —— 多文件版样式 */
+* { box-sizing: border-box; }
+body { font-family: system-ui, "Microsoft YaHei"; max-width: 720px; margin: 0 auto; padding: 0 16px 60px; background: #f4f4ef; color: #222; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 14px 0; border-bottom: 2px solid #2a7; }
+h1 { font-size: 22px; margin: 0; }
+nav button { padding: 7px 14px; margin-left: 6px; border: 1px solid #999; background: #fff; cursor: pointer; border-radius: 6px; }
+nav button.选中 { background: #2a7; color: #fff; border-color: #2a7; }
+
+.发帖区 { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 16px 0; display: grid; gap: 8px; }
+.行 { display: flex; gap: 8px; }
+.行 > * { flex: 1; }
+.窄 { flex: 0 0 120px !important; }
+input, textarea { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; width: 100%; }
+button.主 { background: #2a7; color: #fff; border: 0; padding: 9px 18px; border-radius: 6px; cursor: pointer; font: inherit; }
+button.主:hover { background: #296; }
+
+.帖卡 { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px 16px; margin: 10px 0; cursor: pointer; }
+.帖卡:hover { border-color: #2a7; }
+.帖卡 .头 { display: flex; justify-content: space-between; color: #667; font-size: 13px; }
+.帖卡 b { font-size: 16px; }
+.帖卡 .摘 { margin-top: 4px; color: #444; }
+.徽 { background: #eef7f0; color: #2a7; border-radius: 10px; padding: 1px 8px; font-size: 12px; }
+
+dialog { border: 0; border-radius: 12px; width: min(640px, 92vw); padding: 18px; }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+.对话头 { display: flex; justify-content: space-between; align-items: center; }
+.关钮 { border: 0; background: none; font-size: 16px; cursor: pointer; }
+.帖正文 { white-space: pre-wrap; background: #f8f8f4; border-radius: 8px; padding: 12px; margin: 10px 0; }
+.回卡 { border-top: 1px solid #eee; padding: 8px 2px; font-size: 14px; }
+.回卡 small { color: #889; }
+dialog h3 { margin: 14px 0 4px; }
